@@ -5,14 +5,14 @@ author: appleboy
 tags: [ infrastructure, trigger, gitlab, gitlab-ci ]
 repo: appleboy/drone-gitlab-ci
 logo: gitlab-ci.svg
-image: appleboy/drone-gitlab-ci
+image: ghcr.io/appleboy/drone-gitlab-ci
 ---
 
 The Gitlab-ci plugin allows you to trigger Gitlab-ci job automatically. The below pipeline configuration demonstrates simple usage:
 
 ```yaml
 - name: trigger gitlab job
-  image: appleboy/drone-gitlab-ci
+  image: ghcr.io/appleboy/drone-gitlab-ci
   settings:
     host: https://gitlab.com
     token: xxxxxxxxxx
@@ -24,7 +24,7 @@ Example configuration with debug mode:
 
 ```diff
   - name: trigger gitlab job
-    image: appleboy/drone-gitlab-ci
+    image: ghcr.io/appleboy/drone-gitlab-ci
     settings:
       host: https://gitlab.com
       token: xxxxxxxxxx
@@ -37,7 +37,7 @@ Example configuration using credentials from secrets:
 
 ```diff
   - name: trigger gitlab job
-    image: appleboy/drone-gitlab-ci
+    image: ghcr.io/appleboy/drone-gitlab-ci
     settings:
       host: https://gitlab.com
 +     token:
