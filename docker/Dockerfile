@@ -12,7 +12,8 @@ LABEL org.opencontainers.image.source=https://github.com/appleboy/drone-gitlab-c
 LABEL org.opencontainers.image.description="Drone Gitlab CI"
 LABEL org.opencontainers.image.licenses=MIT
 
-RUN apk add --no-cache ca-certificates && \
+RUN apk upgrade --no-cache && \
+  apk add --no-cache ca-certificates && \
   rm -rf /var/cache/apk/*
 
 RUN adduser -D -u 1000 appuser
