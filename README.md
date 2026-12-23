@@ -207,7 +207,7 @@ docker run --rm \
   -e GITLAB_TOKEN=your-token \
   -e GITLAB_PROJECT_ID=12345 \
   -e GITLAB_REF=main \
-  appleboy/drone-gitlab-ci
+  ghcr.io/appleboy/drone-gitlab-ci
 ```
 
 With wait and debug:
@@ -220,7 +220,7 @@ docker run --rm \
   -e GITLAB_REF=main \
   -e GITLAB_WAIT=true \
   -e GITLAB_DEBUG=true \
-  appleboy/drone-gitlab-ci
+  ghcr.io/appleboy/drone-gitlab-ci
 ```
 
 ### Drone CI
@@ -233,7 +233,7 @@ name: default
 
 steps:
   - name: trigger-gitlab
-    image: appleboy/drone-gitlab-ci
+    image: ghcr.io/appleboy/drone-gitlab-ci
     settings:
       host: https://gitlab.com
       token:
@@ -263,7 +263,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Trigger GitLab Pipeline
-        uses: docker://appleboy/drone-gitlab-ci
+        uses: docker://ghcr.io/appleboy/drone-gitlab-ci
         with:
           host: https://gitlab.com
           token: ${{ secrets.GITLAB_TOKEN }}
